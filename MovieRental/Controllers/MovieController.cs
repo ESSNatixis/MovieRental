@@ -16,15 +16,19 @@ namespace MovieRental.Controllers
         }
 
         [HttpGet]
-        public IActionResult Get()
+        public async Task<IActionResult> Get([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 20)
         {
-	        return Ok(_features.GetAll());
+	        var result = await _features.GetAll(pageNumber, pageSize);
+	        return Ok(result);
         }
 
         [HttpPost]
-        public IActionResult Post([FromBody] Movie.Movie movie)
+        public async Task<IActionResult> Post([FromBody] Movie.Movie movie)
         {
-	        return Ok(_features.Save(movie));
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+	        return Ok(await _features.Save(movie));
         }
     }
 }

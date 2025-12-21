@@ -1,11 +1,14 @@
 ﻿namespace MovieRental.PaymentProviders
 {
-    public class MbWayProvider
+    public class MbWayProvider : IPaymentProvider
     {
-        public Task<bool> Pay(double price)
+        public string ProviderName => "MBWay";
+
+        public Task<bool> Pay(decimal amount)
         {
-            //ignore this implementation
-            return Task.FromResult<bool>(true);
+            //ignore this implementation - simulates payment processing
+            //In real implementation, this would call MBWay API
+            return Task.FromResult(true);
         }
     }
 }

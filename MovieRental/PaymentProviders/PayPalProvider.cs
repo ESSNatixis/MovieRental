@@ -1,11 +1,14 @@
 ﻿namespace MovieRental.PaymentProviders
 {
-    public class PayPalProvider
+    public class PayPalProvider : IPaymentProvider
     {
-        public Task<bool> Pay(double price)
+        public string ProviderName => "PayPal";
+
+        public Task<bool> Pay(decimal amount)
         {
-            //ignore this implementation
-            return Task.FromResult<bool>(true);
+            //ignore this implementation - simulates payment processing
+            //In real implementation, this would call PayPal API
+            return Task.FromResult(true);
         }
     }
 }

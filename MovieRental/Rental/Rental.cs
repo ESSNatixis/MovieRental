@@ -13,9 +13,12 @@ namespace MovieRental.Rental
 		[ForeignKey("Movie")]
 		public int MovieId { get; set; }
 
-		public string PaymentMethod { get; set; }
+		public PaymentMethod PaymentMethod { get; set; }
 
-		// TODO: we should have a table for the customers
-		public string CustomerName { get; set; }
+		public Customer.Customer? Customer { get; set; }
+
+		[ForeignKey("Customer")]
+		public int CustomerId { get; set; }
+		public DateTime? DeletedAt { get; set; }
 	}
 }
