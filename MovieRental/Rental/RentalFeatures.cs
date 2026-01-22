@@ -24,7 +24,7 @@
         public async Task<IEnumerable<Rental>> GetRentalsByCustomerNameAsync(string customerName)
         {
             var rentals = await _movieRentalDb.Rentals
-                .Where(r => r.CustomerName == customerName)
+                .Where(r => r.Customer.Name == customerName)
                 .ToListAsync();
 
             return rentals;

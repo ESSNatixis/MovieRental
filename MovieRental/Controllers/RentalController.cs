@@ -17,15 +17,18 @@ namespace MovieRental.Controllers
 
 
         [HttpPost]
-        public IActionResult SaveRental([FromBody] Rental rental)
+        public async Task<IActionResult> SaveRental([FromBody] Rental rental)
         {
-	        return Ok(_features.SaveAsync(rental));
+	        return Ok(await _features.SaveAsync(rental));
         }
 
         [HttpGet]
-        public IActionResult GetCostumerRentals([FromBody] string costumerName)
+        public async Task<IActionResult> GetRentalsByCustomerName(string customerName)
         {
-            var rentals = _features.GetRentalsByCustomerNameAsync(costumerName);
+            var rentals = await _features.GetRentalsByCustomerNameAsync(customerName);
+
+            if (!rentals.Any())
+                return NotFound();
 
             return Ok(rentals);
         }

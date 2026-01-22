@@ -1,21 +1,26 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Hosting;
-using System.Reflection.Metadata;
-
-namespace MovieRental.Data
+﻿namespace MovieRental.Data
 {
-	public class MovieRentalDbContext : DbContext
-	{
-		public DbSet<Movie.Movie> Movies { get; set; }
-		public DbSet<Rental.Rental> Rentals { get; set; }
+    using Microsoft.EntityFrameworkCore;
+    using MovieRental.Costumer;
+    using MovieRental.Rental;
+	using MovieRental.Movie;
 
-		private string DbPath { get; }
+    public class MovieRentalDbContext : DbContext
+	{
+		public DbSet<Movie> Movies { get; set; }
+		public DbSet<Rental> Rentals { get; set; }
+		public DbSet<Costomer> Costomers { get; set; }
+
+
+        // missing then the update -> dotnet tool run dotnet-ef database update
+
+        private string DbPath { get; }
 
 		public MovieRentalDbContext()
 		{
 			var folder = Environment.SpecialFolder.LocalApplicationData;
 			var path = Environment.GetFolderPath(folder);
-			DbPath = System.IO.Path.Join(path, "movierental.db");
+            DbPath = Path.Join(path, "movierental.db");
 		}
 
 		protected override void OnConfiguring(DbContextOptionsBuilder options)

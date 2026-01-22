@@ -1,5 +1,6 @@
 ﻿namespace MovieRental.Rental
 {
+    using MovieRental.Costumer;
     using System.ComponentModel.DataAnnotations;
     using System.ComponentModel.DataAnnotations.Schema;
 
@@ -15,7 +16,7 @@
 
 		public string PaymentMethod { get; set; }
 
-		// TODO: we should have a table for the customers
-		public string CustomerName { get; set; }
-	}
+        public int CustomerId { get; set; }
+        public Costomer Customer { get; set; } = null!;
+    }
 }
