@@ -8,8 +8,9 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddEntityFrameworkSqlite().AddDbContext<MovieRentalDbContext>();
-
-builder.Services.AddSingleton<IRentalFeatures, RentalFeatures>();
+// scoped not singleton. new instance for each request
+builder.Services.AddScoped<IMovieFeatures, MovieFeatures>();
+builder.Services.AddScoped<IRentalFeatures, RentalFeatures>();
 
 var app = builder.Build();
 
