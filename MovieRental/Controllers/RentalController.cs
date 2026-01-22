@@ -17,9 +17,17 @@ namespace MovieRental.Controllers
 
 
         [HttpPost]
-        public IActionResult Post([FromBody] Rental rental)
+        public IActionResult SaveRental([FromBody] Rental rental)
         {
 	        return Ok(_features.SaveAsync(rental));
         }
-	}
+
+        [HttpGet]
+        public IActionResult GetCostumerRentals([FromBody] string costumerName)
+        {
+            var rentals = _features.GetRentalsByCustomerNameAsync(costumerName);
+
+            return Ok(rentals);
+        }
+    }
 }

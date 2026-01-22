@@ -1,5 +1,6 @@
 ﻿namespace MovieRental.Rental
 {
+    using Microsoft.EntityFrameworkCore;
     using MovieRental.Data;
 
     public class RentalFeatures : IRentalFeatures
@@ -19,11 +20,15 @@
             return rental;
         }
 
-        //TODO: finish this method and create an endpoint for it
-        public IEnumerable<Rental> GetRentalsByCustomerName(string customerName)
-		{
-			return [];
-		}
+        // again, db interactions should be async on web apps
+        public async Task<IEnumerable<Rental>> GetRentalsByCustomerNameAsync(string customerName)
+        {
+            var rentals = await _movieRentalDb.Rentals
+                .Where(r => r.CustomerName == customerName)
+                .ToListAsync();
+
+            return rentals;
+        }
 
 	}
 }
