@@ -1,9 +1,8 @@
-using Microsoft.AspNetCore.Mvc;
-using MovieRental.Movie;
-using MovieRental.Rental;
-
 namespace MovieRental.Controllers
 {
+    using Microsoft.AspNetCore.Mvc;
+    using MovieRental.Rental;
+
     [ApiController]
     [Route("[controller]")]
     public class RentalController : ControllerBase
@@ -18,10 +17,9 @@ namespace MovieRental.Controllers
 
 
         [HttpPost]
-        public IActionResult Post([FromBody] Rental.Rental rental)
+        public IActionResult Post([FromBody] Rental rental)
         {
-	        return Ok(_features.Save(rental));
+	        return Ok(_features.SaveAsync(rental));
         }
-
 	}
 }

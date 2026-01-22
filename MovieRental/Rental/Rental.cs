@@ -1,9 +1,9 @@
-﻿using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-
-namespace MovieRental.Rental
+﻿namespace MovieRental.Rental
 {
-	public class Rental
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+
+    public class Rental
 	{
 		[Key]
 		public int Id { get; set; }
