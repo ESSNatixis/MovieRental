@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.EntityFrameworkCore;
 using MovieRental.Data;
 using MovieRental.Movie;
 using MovieRental.Rental;
@@ -23,6 +25,9 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
+
+// Global exception handler middleware. For the rest of the service methods, you can add try-catch blocks as needed.
+app.UseExceptionHandler();
 
 app.MapControllers();
 
